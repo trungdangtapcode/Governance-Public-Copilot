@@ -1,0 +1,17 @@
+{
+  "name": "citizen-copilot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Citizen Copilot project scaffold",
+  "packageManager": "pnpm@10.0.0",
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @citizen-copilot/api dev",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

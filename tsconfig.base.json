@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "declaration": true,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@citizen-copilot/domain": ["packages/domain/src/index.ts"],
+      "@citizen-copilot/agents": ["packages/agents/src/index.ts"],
+      "@citizen-copilot/workflows": ["packages/workflows/src/index.ts"],
+      "@citizen-copilot/shared": ["packages/shared/src/index.ts"]
+    }
+  }
+}

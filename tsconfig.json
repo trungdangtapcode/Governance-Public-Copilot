@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/domain" },
+    { "path": "./packages/agents" },
+    { "path": "./packages/workflows" },
+    { "path": "./apps/api" }
+  ]
+}

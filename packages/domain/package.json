@@ -1,0 +1,17 @@
+{
+  "name": "@citizen-copilot/domain",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@citizen-copilot/shared": "workspace:*"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "echo 'lint not configured yet'",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
