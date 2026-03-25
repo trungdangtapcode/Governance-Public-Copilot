@@ -1,58 +1,78 @@
 # Citizen Copilot
 
-Citizen Copilot is a goal-driven AI case worker for public-service navigation. The scaffold in this repository translates the proposal into a project baseline with explicit architecture, module boundaries, workflow assets, and agent contracts.
+Citizen Copilot is a goal-driven AI case worker for public-service navigation. This repository now contains a working hackathon MVP with a multi-agent backend, shared case memory, and a demo dashboard served by the API.
 
-## Step 1: Choose The System Shape
+## What Is Implemented
 
-Start as a modular monolith in a TypeScript workspace.
+- Goal intake for public-service cases
+- Shared case memory with requirements, workflow plan, uploaded documents, approvals, feedback, recovery options, and timeline
+- Multi-agent pipeline:
+  - Intent Agent
+  - Policy Agent
+  - Planning Agent
+  - Verification Agent
+  - Recovery Agent
+  - Action Agent
+- Demo workflow for small business registration / coffee shop setup
+- Document verification using document metadata and extracted fields
+- Next-best-action generation, blocker tracking, and progress updates
+- Demo web UI served directly by the API at `/`
 
-Why:
+## Architecture
 
-- The product is still learning its real boundaries.
-- Workflow correctness matters more than early scale.
-- We can move quickly without introducing distributed-system overhead.
-
-## Step 2: Pick The Architectural Patterns
-
-- Architecture: modular monolith
+- System shape: modular monolith
 - Internal style: hexagonal architecture
-- Organization: vertical slices by bounded context
-- Agent coordination: orchestrator + handoff pipeline
-- Workflow engine: explicit state machine with recovery branches
-- Shared state: blackboard-style case file
+- Slice organization: vertical modules
+- Agent coordination: orchestrator + shared case file
+- Workflow model: explicit workflow asset plus recomputed step state
+- Frontend delivery: static dashboard served by the API for zero-dependency demo setup
 
-## Step 3: Define The Bounded Contexts
-
-- `apps/api`: transport and composition root
-- `packages/domain`: core case model and workflow abstractions
-- `packages/agents`: specialized agents and orchestration contracts
-- `packages/workflows`: product-owned workflow definitions
-- `packages/shared`: cross-cutting contracts such as requirements, citations, actions, and trace events
-
-Inside `apps/api`, each module should follow:
+## Repo Layout
 
 ```text
-modules/<slice>/
-  application/      use cases
-  domain/           ports and domain-facing contracts
-  infrastructure/   adapters
-  interface/http/   route handlers and request mapping
+apps/
+  api/
+    public/                 Demo dashboard
+    src/
+      modules/cases/
+        application/        Use cases and pipeline service
+        domain/             Ports
+        infrastructure/     Repository adapter
+        interface/http/     HTTP routes
+packages/
+  agents/                   Agent orchestration and pipeline helpers
+  domain/                   Core case and workflow models
+  shared/                   Shared contracts
+  workflows/                Workflow assets
 ```
 
-## Step 4: Adopt The Core Principles
+## Run It
 
-- Keep the case file as the source of truth, not chat history.
-- Make workflow progression explicit and inspectable.
-- Put all LLM, OCR, browser, and MCP integrations behind ports.
-- Require citations for requirements and approval for high-risk actions.
-- Separate facts, pending actions, and recovery options in the shared state.
+```bash
+pnpm install
+pnpm build
+node apps/api/dist/index.js
+```
 
-## Step 5: Build In This Order
+Open `http://127.0.0.1:3000`.
 
-1. Finish the hero workflow for small business registration.
-2. Add policy retrieval adapters and requirement normalization.
-3. Add document intake, extraction, and verification adapters.
-4. Add approval checkpoints and user timeline APIs.
-5. Add eval fixtures for requirement accuracy and recovery handling.
+For development:
+
+```bash
+pnpm dev
+```
+
+## Demo Flow
+
+1. Create a case with the default coffee-shop goal.
+2. Upload sample documents from the dashboard.
+3. Send feedback such as `I do not have proof of address yet`.
+4. Watch the timeline, blockers, recovery options, and next-best action update.
+5. Approve the final checklist when the required evidence is satisfied.
+
+## Notes
+
+- The policy retrieval, OCR, and external tool layers are currently deterministic in-repo mocks so the demo is stable.
+- The architecture is ready for real adapters behind the current ports and agent boundaries.
 
 See [docs/architecture.md](/mnt/mmlab2024nas/vund/.svn/envs/gdgoc/docs/architecture.md) and [docs/roadmap.md](/mnt/mmlab2024nas/vund/.svn/envs/gdgoc/docs/roadmap.md).

@@ -28,19 +28,39 @@ export interface WorkflowPlanStep {
 export interface CaseProfile {
   goal: string;
   locale: string;
+  businessType?: string;
+  serviceType?: string;
+  location?: string;
 }
 
 export interface UploadedDocument {
   id: Identifier;
   kind: string;
+  name: string;
   status: "uploaded" | "validated" | "missing" | "rejected";
   extractedFields: Record<string, string>;
+  matchedRequirementIds: Identifier[];
+  issues: string[];
 }
 
 export interface ApprovalCheckpoint {
   id: Identifier;
   action: string;
   status: "pending" | "approved" | "rejected";
+  reason?: string;
+}
+
+export interface CaseFeedbackEntry {
+  id: Identifier;
+  message: string;
+  createdAt: string;
+}
+
+export interface CaseSummary {
+  progressPercent: number;
+  blockers: string[];
+  nextBestAction: string;
+  currentStepTitle: string;
 }
 
 export interface CitizenCase {
@@ -54,6 +74,8 @@ export interface CitizenCase {
   approvals: ApprovalCheckpoint[];
   pendingActions: PendingAction[];
   recoveryOptions: RecoveryOption[];
+  feedbackHistory: CaseFeedbackEntry[];
+  summary: CaseSummary;
   timeline: TimelineEvent[];
 }
 
@@ -82,6 +104,13 @@ export function createCitizenCase(input: CreateCitizenCaseInput): CitizenCase {
     approvals: [],
     pendingActions: [],
     recoveryOptions: [],
+    feedbackHistory: [],
+    summary: {
+      progressPercent: 0,
+      blockers: [],
+      nextBestAction: "Clarify the business goal to start planning.",
+      currentStepTitle: "Case intake"
+    },
     timeline: input.timeline
   };
 }

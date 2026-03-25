@@ -1,25 +1,26 @@
+import { buildRequirements, verifyDocuments } from "./pipeline.js";
 import type { CaseAgent } from "./contracts.js";
 
 export const verificationAgent: CaseAgent = {
   name: "verification-agent",
   async run(citizenCase, context) {
+    const verifiedDocuments = verifyDocuments(citizenCase.documents, citizenCase.requirements);
+    const requirements = buildRequirements({
+      ...citizenCase,
+      documents: verifiedDocuments
+    });
+
     return {
       citizenCase: {
         ...citizenCase,
-        pendingActions: citizenCase.pendingActions.map((action) =>
-          action.kind === "upload"
-            ? {
-                ...action,
-                status: "pending"
-              }
-            : action
-        ),
+        documents: verifiedDocuments,
+        requirements,
         timeline: [
           ...citizenCase.timeline,
           {
-            type: "verification.pending",
+            type: "verification.completed",
             actor: this.name,
-            summary: "Document verification waiting for uploads",
+            summary: `Verified ${verifiedDocuments.length} uploaded document(s) against ${requirements.length} requirements`,
             createdAt: context.now()
           }
         ]

@@ -22,6 +22,11 @@ export interface Requirement {
   category: "document" | "eligibility" | "step" | "deadline";
   status: "required" | "recommended" | "missing" | "satisfied";
   citations: Citation[];
+  acceptedDocumentKinds?: string[];
+  requiredFields?: string[];
+  plainLanguageHint?: string;
+  blocker?: boolean;
+  satisfiedByDocumentIds?: Identifier[];
 }
 
 export interface PendingAction {
@@ -38,4 +43,6 @@ export interface RecoveryOption {
   title: string;
   description: string;
   trigger: string;
+  alternateDocumentKinds?: string[];
+  recommendedStepId?: Identifier;
 }

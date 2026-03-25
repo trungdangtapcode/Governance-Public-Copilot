@@ -5,6 +5,14 @@ export class AgentOrchestrator {
   constructor(private readonly agents: CaseAgent[]) {}
 
   async initialize(citizenCase: CitizenCase, workflow: WorkflowDefinition): Promise<CitizenCase> {
+    return this.runPipeline(citizenCase, workflow);
+  }
+
+  async refresh(citizenCase: CitizenCase, workflow: WorkflowDefinition): Promise<CitizenCase> {
+    return this.runPipeline(citizenCase, workflow);
+  }
+
+  private async runPipeline(citizenCase: CitizenCase, workflow: WorkflowDefinition): Promise<CitizenCase> {
     let currentCase = citizenCase;
     const context: AgentExecutionContext = {
       workflow,

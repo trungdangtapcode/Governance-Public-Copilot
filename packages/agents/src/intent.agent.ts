@@ -1,28 +1,21 @@
+import { inferProfile } from "./pipeline.js";
 import type { CaseAgent } from "./contracts.js";
 
 export const intentAgent: CaseAgent = {
   name: "intent-agent",
   async run(citizenCase, context) {
+    const profile = inferProfile(citizenCase);
+
     return {
       citizenCase: {
         ...citizenCase,
-        pendingActions: [
-          ...citizenCase.pendingActions,
-          {
-            id: "action-confirm-profile",
-            title: "Confirm business profile",
-            description: "Verify the business type, location, and owner details before retrieval expands requirements.",
-            kind: "clarification",
-            status: "ready",
-            relatedRequirementIds: []
-          }
-        ],
+        profile,
         timeline: [
           ...citizenCase.timeline,
           {
             type: "intent.analyzed",
             actor: this.name,
-            summary: `Goal normalized for workflow ${context.workflow.id}: ${citizenCase.profile.goal}`,
+            summary: `Goal classified as ${profile.serviceType ?? "public-service workflow"} for ${profile.businessType ?? "the user"}`,
             createdAt: context.now()
           }
         ]

@@ -17,42 +17,68 @@ export const businessRegistrationWorkflow: WorkflowDefinition = {
       objective: "Gather required evidence and confirm the application package is complete."
     },
     {
-      id: "stage-submission",
-      title: "Submission",
-      objective: "Submit after a human approval checkpoint."
+      id: "stage-registration",
+      title: "Registration",
+      objective: "Prepare the official registration package and ready it for filing."
+    },
+    {
+      id: "stage-compliance",
+      title: "Compliance",
+      objective: "Handle sector permits and tax/account setup."
+    },
+    {
+      id: "stage-completion",
+      title: "Completion",
+      objective: "Confirm all required tasks are complete and the final action is approved."
     }
   ],
   steps: [
     {
-      id: "step-profile",
+      id: "step-confirm-business-type",
       stageId: "stage-intake",
-      title: "Clarify business profile",
+      title: "Confirm business type",
       description: "Capture the business type, location, and operator details that shape requirements.",
       dependsOn: [],
       producesRequirementIds: []
     },
     {
-      id: "step-documents",
+      id: "step-prepare-documents",
       stageId: "stage-readiness",
-      title: "Collect required documents",
+      title: "Prepare ID and address documents",
       description: "Gather identification, proof of address, and the business registration application.",
-      dependsOn: ["step-profile"],
+      dependsOn: ["step-confirm-business-type"],
       producesRequirementIds: ["req-business-license", "req-id-proof", "req-address-proof"]
     },
     {
-      id: "step-review",
-      stageId: "stage-readiness",
-      title: "Review package readiness",
-      description: "Check that the uploaded evidence covers each requirement before submission.",
-      dependsOn: ["step-documents"],
+      id: "step-register-business",
+      stageId: "stage-registration",
+      title: "Register the business",
+      description: "Review the core package and prepare the filing action for human approval.",
+      dependsOn: ["step-prepare-documents"],
       producesRequirementIds: []
     },
     {
-      id: "step-submit",
-      stageId: "stage-submission",
-      title: "Submit registration package",
-      description: "Proceed with the filing once the user approves the recommended action.",
-      dependsOn: ["step-review"],
+      id: "step-food-permit",
+      stageId: "stage-compliance",
+      title: "Apply for food permit",
+      description: "Prepare the food-safety application and related sector compliance evidence.",
+      dependsOn: ["step-register-business"],
+      producesRequirementIds: ["req-food-permit"]
+    },
+    {
+      id: "step-tax-setup",
+      stageId: "stage-compliance",
+      title: "Set up tax and account registration",
+      description: "Prepare tax registration while the business registration package is being completed.",
+      dependsOn: ["step-register-business"],
+      producesRequirementIds: ["req-tax-registration"]
+    },
+    {
+      id: "step-final-checklist",
+      stageId: "stage-completion",
+      title: "Complete final checklist",
+      description: "Confirm all required actions are ready and approve the final filing action.",
+      dependsOn: ["step-food-permit", "step-tax-setup"],
       producesRequirementIds: [],
       approvalRequired: true
     }

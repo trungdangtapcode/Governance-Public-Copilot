@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Copilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Citizen Copilot</p>
+        <h1>Mission control for bureaucracy.</h1>
+        <p class="lede">
+          Turn a citizen goal into a tracked workflow with requirements, document checks, recovery
+          options, and a clear next best action.
+        </p>
+      </section>
+
+      <section class="panel panel-grid">
+        <div class="panel-card">
+          <h2>Start a Case</h2>
+          <form id="create-case-form" class="stack">
+            <label>
+              Goal
+              <textarea name="goal" rows="3">I want to open a small coffee shop</textarea>
+            </label>
+            <div class="two-up">
+              <label>
+                Locale
+                <input name="locale" value="vi-VN" />
+              </label>
+              <label>
+                Location
+                <input name="location" value="District 1" />
+              </label>
+            </div>
+            <button type="submit">Create demo case</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2>Sample Documents</h2>
+          <div class="sample-buttons">
+            <button data-sample="national_id" type="button">Upload sample ID</button>
+            <button data-sample="business_form" type="button">Upload business form</button>
+            <button data-sample="utility_bill" type="button">Upload address proof</button>
+            <button data-sample="food_safety_form" type="button">Upload food permit form</button>
+            <button data-sample="tax_registration_form" type="button">Upload tax form</button>
+          </div>
+          <p class="hint">These buttons simulate document uploads for the current case.</p>
+        </div>
+      </section>
+
+      <section class="panel panel-grid">
+        <div class="panel-card accent-card">
+          <h2>Next Best Action</h2>
+          <div id="summary-card" class="summary-card">
+            <p>Create a case to begin.</p>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Case Switcher</h2>
+          <div id="case-list" class="case-list"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-grid panel-grid-wide">
+        <div class="panel-card">
+          <h2>Workflow Graph</h2>
+          <div id="workflow-steps" class="steps"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Agent Activity</h2>
+          <div id="timeline" class="timeline"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-grid panel-grid-wide">
+        <div class="panel-card">
+          <h2>Requirements</h2>
+          <div id="requirements" class="requirements"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Documents</h2>
+          <form id="document-form" class="stack compact">
+            <div class="two-up">
+              <label>
+                Kind
+                <select name="kind">
+                  <option value="business_form">business_form</option>
+                  <option value="national_id">national_id</option>
+                  <option value="passport">passport</option>
+                  <option value="lease_agreement">lease_agreement</option>
+                  <option value="utility_bill">utility_bill</option>
+                  <option value="residence_confirmation">residence_confirmation</option>
+                  <option value="food_safety_form">food_safety_form</option>
+                  <option value="kitchen_plan">kitchen_plan</option>
+                  <option value="tax_registration_form">tax_registration_form</option>
+                </select>
+              </label>
+              <label>
+                Name
+                <input name="name" value="Manual upload" />
+              </label>
+            </div>
+            <div class="three-up">
+              <label>
+                Owner Name
+                <input name="ownerName" />
+              </label>
+              <label>
+                Business Name
+                <input name="businessName" />
+              </label>
+              <label>
+                Address
+                <input name="addressLine" />
+              </label>
+            </div>
+            <div class="three-up">
+              <label>
+                Full Name
+                <input name="fullName" />
+              </label>
+              <label>
+                Document Number
+                <input name="documentNumber" />
+              </label>
+              <label>
+                Tax Contact
+                <input name="taxContactName" />
+              </label>
+            </div>
+            <button type="submit">Upload metadata-only document</button>
+          </form>
+          <div id="documents" class="documents"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-grid">
+        <div class="panel-card">
+          <h2>Recovery + Feedback</h2>
+          <form id="feedback-form" class="stack compact">
+            <label>
+              User feedback
+              <textarea name="message" rows="3">I don't have proof of address yet</textarea>
+            </label>
+            <button type="submit">Send feedback</button>
+          </form>
+          <div id="recovery-options" class="recovery"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Approvals</h2>
+          <div id="approvals" class="approvals"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

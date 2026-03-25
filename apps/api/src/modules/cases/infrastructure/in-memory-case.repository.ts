@@ -11,4 +11,12 @@ export class InMemoryCaseRepository implements CaseRepository {
   async findById(id: string): Promise<CitizenCase | null> {
     return this.store.get(id) ?? null;
   }
+
+  async list(): Promise<CitizenCase[]> {
+    return [...this.store.values()].sort((left, right) => {
+      const leftTime = left.timeline.at(-1)?.createdAt ?? "";
+      const rightTime = right.timeline.at(-1)?.createdAt ?? "";
+      return rightTime.localeCompare(leftTime);
+    });
+  }
 }
